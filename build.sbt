@@ -50,6 +50,9 @@ val linuxLibPath  = s"$libTemp:${System.getenv("LD_LIBRARY_PATH")}"
 // can't use javaOptions in Test because it causes the expression to eval twice yielding different temp path values
 envVars in Test := Map("XERIAL_SNAPPY_LIB" -> libTemp, "DYLD_LIBRARY_PATH" -> macOSXLibPath, "LD_LIBRARY_PATH" -> linuxLibPath)
 
+// BitShuffle overflow tests allocate ~2GB arrays, so give the forked test JVM a fixed heap
+javaOptions in Test += "-Xmx4g"
+
 testOptions += Tests.Argument(TestFrameworks.JUnit, "-q", "-v")
 concurrentRestrictions in Global := Seq(Tags.limit(Tags.Test, 1))
 autoScalaLibrary := false
