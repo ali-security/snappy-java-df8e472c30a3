@@ -1,16 +1,7 @@
 name: Snapshot Release
 
 on:
-  push:
-    branches:
-      - master
-    paths:
-      - '**.scala'
-      - '**.java'
-      - '**.sbt'
-      - '.github/workflows/snapshot.yml'
-    tag:
-      - '!*'
+  workflow_dispatch:
 
 jobs:
   publish_snapshots:
